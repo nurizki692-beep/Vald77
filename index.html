@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>valld77 Support.com</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(-45deg,#0f172a,#1e293b,#0f172a,#111827);
+background-size:400% 400%;
+animation:bgMove 15s ease infinite;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+.card{
+width:90%;
+max-width:420px;
+padding:25px;
+border-radius:25px;
+backdrop-filter:blur(20px);
+background:rgba(255,255,255,.08);
+border:1px solid rgba(255,255,255,.2);
+box-shadow:0 0 30px rgba(255,255,255,.1);
+text-align:center;
+position:relative;
+z-index:10;
+}
+
+.profile{
+width:100px;
+height:100px;
+border-radius:50%;
+object-fit:cover;
+object-position:center;
+display:block;
+margin:0 auto 15px;
+border:3px solid rgba(255,255,255,.8);
+box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+
+h1{color:white;margin-bottom:10px;}
+.bio{color:#d1d5db;margin-bottom:20px;}
+
+/* BUTTON */
+.btn{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:10px;
+text-decoration:none;
+color:white;
+padding:14px;
+margin:10px 0;
+border-radius:15px;
+font-weight:bold;
+transition:.2s;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+}
+
+.btn:hover{
+transform:scale(1.04);
+box-shadow:0 0 15px rgba(255,255,255,.3);
+}
+
+/* BRAND COLORS */
+.ig{background:linear-gradient(45deg,#f58529,#dd2a7b,#8134af,#515bd4);}
+.tt{background:#111;box-shadow:0 0 10px #25f4ee,0 0 10px #fe2c55;}
+.yt{background:#ff0000;}
+.wa{background:linear-gradient(45deg,#25d366,#128c7e);}
+.donet{background:linear-gradient(45deg,#ff4d4d,#ffcc00);}
+.dana{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.2);}
+
+/* MUSIC */
+.music{
+margin-top:12px;
+padding:12px 18px;
+border:none;
+border-radius:12px;
+cursor:pointer;
+font-weight:bold;
+background:#22c55e;
+color:white;
+}
+
+/* COUNTER */
+.counter{
+margin-top:15px;
+color:#cbd5e1;
+font-size:14px;
+}
+
+/* PARTICLE */
+#particles{
+position:fixed;
+inset:0;
+overflow:hidden;
+z-index:1;
+}
+
+.dot{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+opacity:.3;
+animation:float linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);}
+to{transform:translateY(-100px);}
+}
+
+/* RIPPLE */
+.ripple{
+position:absolute;
+border-radius:50%;
+background:rgba(255,255,255,.4);
+transform:scale(0);
+animation:ripple .6s linear;
+pointer-events:none;
+}
+
+@keyframes ripple{
+to{transform:scale(4);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div id="particles"></div>
+
+<div class="card">
+
+<img src="https://i.ibb.co.com/fdxpVFDm/7c1ee927efd5ddb3db06e06bf3a0d87c.jpg" class="profile" alt="profile">
+
+<h1>VALLD77</h1>
+<p class="bio">Terima kasih sudah mampir ❤️</p>
+
+<!-- SOCIAL -->
+<a class="btn ig" href="https://www.instagram.com/_rixzz7?igsh=ZGYyZjd1Y3Zlbm91" target="_blank">
+<i class="fab fa-instagram"></i> Instagram
+</a>
+
+<a class="btn tt" href="https://www.tiktok.com/@_kyyethanzo22?_r=1&_t=ZS-96qYwUVYoJF" target="_blank">
+<i class="fab fa-tiktok"></i> TikTok
+</a>
+
+<a class="btn yt" href="https://youtube.com/@zekyybitco?si=bmL9Z-9iME88l3om" target="_blank">
+<i class="fab fa-youtube"></i> YouTube
+</a>
+
+<!-- WA CHANNEL -->
+<a class="btn wa" href="https://whatsapp.com/channel/0029VbCvH920AgW2aOZKNZ0b" target="_blank">
+<i class="fab fa-whatsapp"></i> Saluran WhatsApp
+</a>
+
+<!-- DANA -->
+<div class="btn dana" onclick="copyDana()">
+<i class="fas fa-wallet"></i> buat beli kuota seiklasnya Salin Nomor DANA
+</div>
+
+<!-- DONET -->
+<a class="btn donet" href="https://sociabuzz.com/vall77/tribe" target="_blank">
+<i class="fas fa-hand-holding-heart"></i> DONET
+</a>
+
+<!-- MUSIC -->
+<button class="music" onclick="toggleMusic()">
+🎵 Musik ON/OFF
+</button>
+
+<div class="counter">
+Pengunjung Lokal: <span id="visit">0</span>
+</div>
+
+</div>
+
+<!-- 🎵 MUSIK ONLINE (SUDAH SIAP PAKAI) -->
+<audio id="bgm" loop preload="auto">
+<source src="https://cdn.pixabay.com/download/audio/2023/03/28/audio_c8e1f1c5d6.mp3?filename=relaxing-lofi-145038.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+function copyDana(){
+navigator.clipboard.writeText("083175053684")
+.then(()=>alert("Nomor DANA berhasil disalin"))
+.catch(()=>alert("Gagal copy"));
+}
+
+function donet(){
+alert("Terima kasih sudah DONET ❤️");
+}
+
+const music=document.getElementById("bgm");
+function toggleMusic(){
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+}
+
+let visit=localStorage.getItem("visit") || 0;
+visit++;
+localStorage.setItem("visit",visit);
+document.getElementById("visit").innerText=visit;
+
+// particle
+for(let i=0;i<40;i++){
+let d=document.createElement("div");
+d.className="dot";
+d.style.left=Math.random()*100+"%";
+d.style.animationDuration=(6+Math.random()*8)+"s";
+document.getElementById("particles").appendChild(d);
+}
+
+// ripple
+document.querySelectorAll(".btn").forEach(btn=>{
+btn.addEventListener("click",function(e){
+let ripple=document.createElement("span");
+ripple.classList.add("ripple");
+
+let rect=this.getBoundingClientRect();
+ripple.style.left=(e.clientX-rect.left)+"px";
+ripple.style.top=(e.clientY-rect.top)+"px";
+
+this.appendChild(ripple);
+
+setTimeout(()=>ripple.remove(),600);
+});
+});
+
+</script>
+
+</body>
+</html>
